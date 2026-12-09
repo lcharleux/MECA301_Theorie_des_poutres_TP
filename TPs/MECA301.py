@@ -6,15 +6,13 @@
 from string import Template
 import sympy as sp
 
-_torseur_latex = Template(
-    r"""$$$$ 
+_torseur_latex = Template(r"""$$$$ 
 \begin{Bmatrix}
 $rx & $mx \\
 $ry & $my \\
 $rz & $mz 
 \end{Bmatrix}_{ ( $px , $py , $pz)_0 }$$$$
-"""
-)
+""")
 
 
 class Torseur:
@@ -69,7 +67,7 @@ class Torseur:
         return Torseur(r=-self.r, m=-self.m, p=self.p)
 
     def __sub__(self, T):
-        return self - T
+        return self + (-T)
 
     def assert_null_as_eq(self):
         """
